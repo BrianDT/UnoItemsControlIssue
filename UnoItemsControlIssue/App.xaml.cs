@@ -6,7 +6,6 @@ using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
-using Uno.Resizetizer;
 using Uno.UI;
 using Vssl.UnoItemsControlIssue.Initialisation;
 using Vssl.Samples.FrameworkInterfaces;
@@ -16,7 +15,7 @@ using Vssl.Samples.FrameworkInterfaces;
 /// </summary>
 public partial class App : Application
 {
-    private IDependencyResolver dependencyContainer;
+    private IDependencyResolver? dependencyContainer;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="App"/> class.
@@ -31,7 +30,7 @@ public partial class App : Application
     /// <summary>
     /// Gets the main window, makies it available to AppHead.
     /// </summary>
-    protected Window MainWindow { get; private set; }
+    protected Window? MainWindow { get; private set; }
 
     /// <summary>
     /// Configures global Uno Platform logging
@@ -49,8 +48,11 @@ public partial class App : Application
         {
 #if __WASM__
             builder.AddProvider(new global::Uno.Extensions.Logging.WebAssembly.WebAssemblyConsoleLoggerProvider());
-#elif __IOS__ || __MACCATALYST__
+#elif __IOS__
             builder.AddProvider(new global::Uno.Extensions.Logging.OSLogLoggerProvider());
+
+            // Log to the Visual Studio Debug console
+            builder.AddConsole();
 #else
             builder.AddConsole();
 #endif
@@ -110,7 +112,7 @@ public partial class App : Application
     {
         this.MainWindow = new Window();
 #if DEBUG
-        this.MainWindow.EnableHotReload();
+        this.MainWindow.UseStudio();
 #endif
         var bootstrapper = new Bootstrapper();
 

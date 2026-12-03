@@ -28,7 +28,7 @@ public class MainViewModel : UINotificationViewModelBase, IMainViewModel
     /// <summary>
     /// Gets the collection of things.
     /// </summary>
-    public IThingCollection ThingSet { get; private set; }
+    public IThingCollection? ThingSet { get; private set; }
 
     /// <summary>
     /// Gets the collection of things

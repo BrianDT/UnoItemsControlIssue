@@ -16,7 +16,7 @@ public interface IMainViewModel : IUINotificationViewModelBase
     /// <summary>
     /// Gets the collection of things.
     /// </summary>
-    IThingCollection ThingSet { get; }
+    IThingCollection? ThingSet { get; }
 
     /// <summary>
     /// Gets the collection of things

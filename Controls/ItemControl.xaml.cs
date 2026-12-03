@@ -25,7 +25,7 @@ public sealed partial class ItemControl : UserControl
     /// <summary>
     /// Gets or sets the view model for the menu container
     /// </summary>
-    public IThingCollection VM
+    public IThingCollection? VM
     {
         get
         {

@@ -15,7 +15,7 @@ public class FakeDIContainer : IDependencyResolver
     /// <summary>
     /// The interface to the UI Dispatcher facade.
     /// </summary>
-    private IDispatchOnUIThread uiDispatcher;
+    private IDispatchOnUIThread? uiDispatcher;
 
     /// <summary>
     /// Gets the type mapping from the unity container

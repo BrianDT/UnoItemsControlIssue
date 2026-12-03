@@ -59,3 +59,4 @@ If you have a  win-AnyCPU.pubxml Publisg profile file, set PublishTrimmed to fal
 
 Reproduces binding issues when binding a ObservableCollection as the source of an ItemsControl
 
+Updated to net10 and Uno 6.5.33
